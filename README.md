@@ -14,3 +14,4 @@ A Python application that tracks fitness workouts and generates personalized mus
 - Python
 - Strava API
 - Spotify API
+  - Spotify integration is modular and will be completed once API access becomes available. Mock data is currently used to support development and testing.

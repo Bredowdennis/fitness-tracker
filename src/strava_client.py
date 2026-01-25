@@ -8,20 +8,39 @@ STRAVA_ACCESS_TOKEN = os.getenv("STRAVA_ACCESS_TOKEN")
 
 BASE_URL = "https://www.strava.com/api/v3"
 
-def get_activities(per_page=10):
-    headers = {
-        "Authorization": f"Bearer {STRAVA_ACCESS_TOKEN}"
-    }
+# Mock sample data
+MOCK_ACTIVITIES = [
+    {"name": "Morning Run", "type": "Run", "distance": 5000, "moving_time": 1500, "start_date": "2026-01-01T07:00:00Z"},
+    {"name": "Evening Ride", "type": "Ride", "distance": 20000, "moving_time": 3600, "start_date": "2026-01-02T18:00:00Z"},
+    {"name": "Lunchtime Walk", "type": "Walk", "distance": 2000, "moving_time": 1800, "start_date": "2026-01-03T12:00:00Z"}
+]
 
-    response = requests.get(
-         f"{BASE_URL}/athlete?access_token={STRAVA_ACCESS_TOKEN}",
-        headers=headers,
-        params={"per_page": per_page}
-    )
 
-    response.raise_for_status()
-    return response.json()
 
+def get_activities(per_page=10,use_mock=False):
+    """
+    Pull activities from Strava. Falls back to mock data if API fails or use_mock=True.
+    """
+    if use_mock or not STRAVA_ACCESS_TOKEN:
+        print("Using mock Strava data")
+        return MOCK_ACTIVITIES
+
+    headers = {"Authorization": f"Bearer {STRAVA_ACCESS_TOKEN}"}
+
+    try:
+        response = requests.get(
+            f"{BASE_URL}/athlete/activities",
+            headers=headers,
+            params={"per_page": per_page}
+        )
+        response.raise_for_status()
+        return response.json()
+    except Exception as e:
+        print(f"Error fetching Strava data: {e}")
+        print("Falling back to mock data")
+        return MOCK_ACTIVITIES
+
+# Parse activity data
 def parse_activities(activities):
     parsed = []
 

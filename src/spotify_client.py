@@ -7,6 +7,7 @@ once Spotify API access is available.
 
 def get_mock_tracks():
     return [
-        {"track": "Power", "artist": "Kanye West", "tempo": 154},
-        {"track": "Titanium", "artist": "Sia", "tempo": 126},
+        {"song": "Lose Yourself", "artist": "Eminem", "genre": "Hip-Hop"},
+        {"song": "Titanium", "artist": "David Guetta", "genre": "EDM"},
+        {"song": "Power", "artist": "Kanye West", "genre": "Hip-Hop"}
     ]

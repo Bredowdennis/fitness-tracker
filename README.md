@@ -18,10 +18,10 @@ A Python application that tracks fitness workouts and generates personalized mus
 
 ## Current Features
 
-- Ingests fitness activity data from Strava API
 - Parses distance, pace, and activity type
-- Generates weekly workout reports
 - Mock Spotify integration (API temporarily unavailable)
+- Pulls activity data from Strava API (fallback to mock data if API unavailable)
+- Generates weekly workout reports with playlist suggestions (mock Spotify data)
 
 ## Planned Features
 
